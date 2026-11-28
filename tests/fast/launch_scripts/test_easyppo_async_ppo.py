@@ -354,6 +354,9 @@ def test_terminus_launch(monkeypatch, tmp_path, mode, arch, flash, nodes, train_
     invocation, = backend.training
     args = shlex.split(invocation["train_args"])
     assert invocation["train_script"] == "train_async.py"
+    assert json.loads(args[args.index("--train-env-vars") + 1]) == {
+        "PYTORCH_CUDA_ALLOC_CONF": "max_split_size_mb:512"
+    }
     assert args.count("--use-distributed-post") == 1
     assert args[args.index("--max-keep") + 1] == "2"
     assert args[args.index("--checkpoint-commit-hook") + 1] == "modal_launchers.runtime.commit_volume"

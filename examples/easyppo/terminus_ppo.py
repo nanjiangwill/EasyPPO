@@ -5,11 +5,12 @@ See Claude.md, Terminal Bench, for cluster setup and both critic commands.
 """
 
 import argparse
+import json
 import math
 import os
 import shlex
 import sys
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 from examples.easyppo import async_ppo
@@ -57,6 +58,12 @@ class ScriptArgs(async_ppo.ScriptArgs):
     eval_trials_per_gpu: int = 64
     sglang_server_concurrency: int = 512
     async_max_concurrent_samples: int = 1000
+    # Variable-length critic batches can strand large split blocks across
+    # optimizer updates. Keep cudaMalloc-based offload working; expandable
+    # segments are unsupported by torch_memory_saver.
+    train_env_vars: dict[str, str] = field(
+        default_factory=lambda: {"PYTORCH_CUDA_ALLOC_CONF": "max_split_size_mb:512"}
+    )
 
     def __post_init__(self):
         if self.critic_return_std_floor is None:
@@ -177,6 +184,7 @@ def main(default_mode=None):
         script_path=__file__,
         extra_args=(
             "--fully-async",
+            "--train-env-vars", json.dumps(args.train_env_vars),
             # Reloadable storage requires cross-node readers to acquire their
             # lease on the head, which the platform quiesces before its peers.
             *(("--pin-rollout-manager-to-head",) if os.environ.get("MILES_VOLUME_IO_LOCK") else ()),
