@@ -26,6 +26,7 @@ class TerminalConfig:
     max_keep: int = ScriptArgs.max_keep
     # Preemptible Modal jobs publish a recovery point after every completed batch.
     save_interval: int = 1
+    eval_interval: int = ScriptArgs.eval_interval
     data_revision: str = "e2215165c"
     image: str = json.loads((Path(__file__).resolve().parents[1] / "release-lock.json").read_text())["base_image"]
 
@@ -36,8 +37,8 @@ class TerminalConfig:
             raise ValueError("Choose full_detach or actor-summary")
         if self.nodes != 2 or self.gpus != 8 or self.gpu not in ("B200", "H200"):
             raise ValueError("This Modal launcher validates the two-node, eight-GPU topology")
-        if self.max_keep < 1 or self.memory_gib < 1 or self.save_interval < 1:
-            raise ValueError("Resources, checkpoint retention and save interval must be positive")
+        if self.max_keep < 1 or self.memory_gib < 1 or self.save_interval < 1 or self.eval_interval < 1:
+            raise ValueError("Resources, checkpoint retention, save interval and eval interval must be positive")
 
     @property
     def terminal_environment(self):
@@ -124,6 +125,8 @@ class TerminalConfig:
             "--async-save",
             "--save-interval",
             str(self.save_interval),
+            "--eval-interval",
+            str(self.eval_interval),
             "--checkpoint-commit-hook",
             "modal_launchers.runtime.commit_volume",
             "--trials-dir",

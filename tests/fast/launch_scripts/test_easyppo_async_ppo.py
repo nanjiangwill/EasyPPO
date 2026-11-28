@@ -339,12 +339,14 @@ def test_nondivisible_episode_batches_still_fail(launcher, overrides, message):
 
 @pytest.mark.parametrize(("mode", "arch", "flash"), [("full_detach", "blackwell", "triton"), ("actor-summary", "hopper", "fa3")])
 @pytest.mark.parametrize(("nodes", "train_nodes", "trainer_gpus", "rollout", "eval_gpus"), [(1, 1, 3, 4, 1), (2, 1, 6, 8, 2), (4, 2, 6, 16, 4), (8, 3, 8, 32, 8)])
-def test_terminus_launch(monkeypatch, tmp_path, mode, arch, flash, nodes, train_nodes, trainer_gpus, rollout, eval_gpus):
+@pytest.mark.parametrize("eval_interval", [15, 5])
+def test_terminus_launch(monkeypatch, tmp_path, mode, arch, flash, nodes, train_nodes, trainer_gpus, rollout, eval_gpus, eval_interval):
     from examples.easyppo import terminus_ppo
 
     backend = _recording_backend(monkeypatch, _recipe)
     monkeypatch.setattr(sys, "argv", ["run", "--gpu-arch", arch,
                                       *(["--num-nodes", str(nodes)] if nodes != 2 else []),
+                                      *(["--eval-interval", str(eval_interval)] if eval_interval != 15 else []),
                                       "--tasks-dir", str(tmp_path),
                                       "--model-dir", str(tmp_path), "--output-dir", str(tmp_path / "runs"),
                                       "--prompt-data", "train.jsonl", "--eval-data", "eval.jsonl", "--max-keep", "2", "--save-interval", "1",
@@ -372,7 +374,7 @@ def test_terminus_launch(monkeypatch, tmp_path, mode, arch, flash, nodes, train_
                 "--sglang-max-running-requests": 512,
                 "--actor-num-nodes": train_nodes, "--critic-num-nodes": train_nodes,
                 "--actor-num-gpus-per-node": trainer_gpus, "--critic-num-gpus-per-node": trainer_gpus,
-                "--rollout-num-gpus": rollout, "--eval-num-gpus": eval_gpus, "--eval-interval": 15, "--save-interval": 1, "--max-keep": 2}
+                "--rollout-num-gpus": rollout, "--eval-num-gpus": eval_gpus, "--eval-interval": eval_interval, "--save-interval": 1, "--max-keep": 2}
     assert "--use-checkpoint-opt-param-scheduler" in args
     for flag, value in expected.items():
         assert args.count(flag) == 1 and args[args.index(flag) + 1] == str(value)

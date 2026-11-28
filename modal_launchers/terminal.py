@@ -229,6 +229,7 @@ def main(
     wandb_secret: str = "wandb-personal",
     wandb_entity: str = "nan-playground",
     save_interval: int = TerminalConfig.save_interval,
+    eval_interval: int = TerminalConfig.eval_interval,
 ):
     config = TerminalConfig(
         run_id=run_id,
@@ -237,5 +238,6 @@ def main(
         wandb_secret=wandb_secret,
         wandb_entity=wandb_entity,
         save_interval=save_interval,
+        eval_interval=eval_interval,
     )
     _launch(config, action)

@@ -258,7 +258,7 @@ def test_terminal_volume_access_is_scoped_to_checkpoints_and_pins_coordinator(mo
     from examples.easyppo import terminus_ppo
     from modal_launchers.terminal_config import TerminalConfig
 
-    config = TerminalConfig(run_id="lease-test")
+    config = TerminalConfig(run_id="lease-test", eval_interval=5)
     monkeypatch.setattr(psutil, "net_if_addrs", lambda: {
         "eth0": [SimpleNamespace(family=socket.AF_INET, address="10.0.0.1")]
     })
@@ -269,9 +269,11 @@ def test_terminal_volume_access_is_scoped_to_checkpoints_and_pins_coordinator(mo
     monkeypatch.setenv("MILES_VOLUME_IO_LOCK", env["MILES_VOLUME_IO_LOCK"])
     monkeypatch.setattr(sys, "argv", ["recipe", *config.command()[3:]])
     recorded = []
-    monkeypatch.setattr(terminus_ppo.async_ppo, "_execute", lambda args, **kw: recorded.append(kw))
+    monkeypatch.setattr(terminus_ppo.async_ppo, "_execute", lambda args, **kw: recorded.append({"args": args, **kw}))
     terminus_ppo.main()
     assert "--pin-rollout-manager-to-head" in recorded[0]["extra_args"]
+    assert recorded[0]["args"].eval_interval == 5
+    assert config.manifest()["eval_interval"] == 5
 
 
 @pytest.mark.parametrize("mode", ["full_detach", "actor-summary"])

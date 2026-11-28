@@ -97,6 +97,8 @@ def main(default_mode=None):
     parser.add_argument("--eval-data", type=Path, help="Prepared TB2.1 evaluation JSONL")
     parser.add_argument("--num-critic-only-steps", type=int, default=ScriptArgs.num_critic_only_steps)
     parser.add_argument("--num-rollout", type=int, default=ScriptArgs.num_rollout)
+    parser.add_argument("--eval-interval", type=int, default=ScriptArgs.eval_interval,
+                        help="Rollout batches between evaluations.")
     parser.add_argument(
         "--max-tokens-per-gpu",
         type=int,
@@ -165,6 +167,7 @@ def main(default_mode=None):
         max_tokens_per_gpu=opts.max_tokens_per_gpu,
         critic_max_tokens_per_gpu=opts.critic_max_tokens_per_gpu,
         num_rollout=opts.num_rollout,
+        eval_interval=opts.eval_interval,
         num_critic_only_steps=opts.num_critic_only_steps,
         save_interval=opts.save_interval,
         **({"run_id": opts.run_id} if opts.run_id else {}),
