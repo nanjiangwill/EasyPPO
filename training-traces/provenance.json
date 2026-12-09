@@ -1,0 +1,251 @@
+{
+  "run_id": "tb21-9b-full-detach-019",
+  "source_commit": "0b8ae1084482e595192ae3445619a78301c665a6",
+  "upstream_commit": "44c0a80281d6b37a9148a0ddb70f46664677d819",
+  "model": "Qwen/Qwen3.5-9B",
+  "model_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "training_config": {
+    "enable_sample_ownership_checker": false,
+    "save_debug_rollout_data": null,
+    "save_debug_train_data": null,
+    "save_debug_trajectory_data": null,
+    "filter_truncated_in_actor_loss": false,
+    "rollout_sample_filter_path": null,
+    "buffer_filter_path": null,
+    "custom_convert_samples_to_train_data_path": null,
+    "custom_reward_post_process_path": null,
+    "max_weight_staleness": 5,
+    "async_data_buffer_selection": "random",
+    "num_critic_only_steps": 30,
+    "critic_context_mode": "full_detach"
+  },
+  "selection_method": "For each requested training rollout_id, use the first sample explicitly logged after async-buffer selection. Match the entire 512-character preview and exact escaped prompt-plus-first-segment response length against all archived training traces. Independently verify task, verifier reward, finish-before-selection timing, and successful actor and critic completion events. This is a reconstructed log match, not a persisted per-sample consumption ID.",
+  "selected_samples": [
+    {
+      "step": 40,
+      "preview": "The file `/app/sudoku.png` contains an image of a Sudoku puzzle. Extract the puzzle grid from the image, solve it, and write the completed 9\u00d79 grid to `/app/solution.txt`. Each row should be written on its own line, with digits 1-9 and no separators (e.g. `534678912`).\\nLet me analyze the current situation. I'm in a Linux environment at the /app directory, and I need to:\\n1. Read a Sudoku puzzle from an image file (sudoku.png)\\n2. Extract the puzzle grid\\n3. Solve it\\n4. Write the solution to /app/solution....<truncated chars=47586>",
+      "prefix": "The file `/app/sudoku.png` contains an image of a Sudoku puzzle. Extract the puzzle grid from the image, solve it, and write the completed 9\u00d79 grid to `/app/solution.txt`. Each row should be written on its own line, with digits 1-9 and no separators (e.g. `534678912`).\\nLet me analyze the current situation. I'm in a Linux environment at the /app directory, and I need to:\\n1. Read a Sudoku puzzle from an image file (sudoku.png)\\n2. Extract the puzzle grid\\n3. Solve it\\n4. Write the solution to /app/solution.",
+      "characters": 48098,
+      "reward": 0.0,
+      "selected_log": {
+        "file": "/mnt/easyppo/outputs/tb21-9b-full-detach-019/wandb/wandb/run-20261206_225533-tb21-9b-full-detach-019/files/output_modal-bywnqqbm.log",
+        "line": 1488575,
+        "text": "(RolloutExecutor pid=7543) [2026-12-07 12:16:55.533 rollout_executor] fully_async_rollout.py:255 - First rollout sample: text_preview=The file `/app/sudoku.png` contains an image of a Sudoku puzzle. Extract the puzzle grid from the image, solve it, and write the completed 9\u00d79 grid to `/app/solution.txt`. Each row should be written on its own line, with digits 1-9 and no separators (e.g. `534678912`).\\nLet me analyze the current situation. I'm in a Linux environment at the /app directory, and I need to:\\n1. Read a Sudoku puzzle from an image file (sudoku.png)\\n2. Extract the puzzle grid\\n3. Solve it\\n4. Write the solution to /app/solution....<truncated chars=47586>, label=None, reward_summary=0.0"
+      },
+      "rollout_log": {
+        "file": "/mnt/easyppo/outputs/tb21-9b-full-detach-019/wandb/wandb/run-20261206_225533-tb21-9b-full-detach-019/files/output_modal-bywnqqbm.log",
+        "line": 1488607,
+        "text": "(RolloutExecutor pid=7543) [2026-12-07 12:16:58.323 rollout_executor] metrics.py:130 - perf 40: {'critic_overlength/dropped': 1, 'infra/failed_draws': 366, 'infra/by_type/ImageBuildError': 180, 'infra/by_type/RuntimeError': 160, 'infra/by_type/NotFoundError': 4, 'infra/by_type/SandboxLikelyOutOfMemoryError': 14, 'infra/by_type/VerifierTimeoutError': 8, 'rollout/fully_async/critic_overlength_dropped': 0, 'rollout/fully_async/terminal_infra_failures': 12, 'rollout/fully_async/terminal_infra_failures/RuntimeError': 11, 'rollout/fully_async/terminal_infra_failures/SandboxLikelyOutOfMemoryError': 1, 'rollout/fully_async/queue_size': 140, 'rollout/fully_async/aborted_groups_filtered': 0, 'rollout/fully_async/stale_groups_filtered': 20, 'rollout/raw_reward_unfiltered': 0.1585832801531589, 'rollout/fully_async/queue_reward_sum_at_get': 766.0, 'rollout/fully_async/avg_staleness': 3.59375, 'rollout/fully_async/max_staleness': 5, 'rollout/fully_async/avg_post_generation_staleness': 3.03125, 'rollout/fully_async/max_post_generation_staleness': 5, 'rollout/fully_async/avg_generation_version_span': 0.5625, 'rollout/fully_async/max_generation_version_span': 2, 'rollout/fully_async/token_weighted_staleness': 3.4642462445902584, 'rollout/fully_async/weight_version_sample_coverage': 1.0, 'rollout/fully_async/buffer_avg_staleness': 3.5142857142857142, 'rollout/fully_async/buffer_max_staleness': 5, 'rollout/num_training_samples': 1124, 'rollout/episode_raw_reward': 0.5300261096605744, 'rollout/episode_response_length/mean': 23067.853785900785, 'rollout/episode_response_length/median': 12087.0, 'rollout/episode_response_length/max': 102400, 'rollout/episode_response_length/min': 1256, 'rollout/episode_token_limit/count': 9, 'rollout/episode_token_limit/ratio': 0.02349869451697128, 'rollout/turn_limit/count': 48, 'rollout/turn_limit/ratio': 0.12532637075718014, 'rollout/episode_total_response_length/mean': 40717.20104438642, 'rollout/response_len/mean': 7860.309608540925, 'rollout/response_len/median': 8004.0, 'rollout/response_len/max': 18620, 'rollout/response_len/min': 296, 'rollout/prefix_cache_hit_rate': 0.0, 'rollout/avg_cached_tokens_per_sample': 0.0, 'rollout/repetition_frac': 0.0035587188612099642, 'rollout/truncated_ratio': 0.3781138790035587, 'rollout/weight_version/mean': 6.526690391459074, 'rollout/weight_version/median': 7.0, 'rollout/weight_version/max': 9, 'rollout/weight_version/min': 5, 'rollout/weight_version/mixed_version_ratio': 0.099644128113879, 'perf/rollout_time': 0.8975961208343506, 'perf/tokens_per_gpu_per_sec': 2171729.528184699, 'perf/longest_sample_tokens_per_sec': 27692.855865836907, 'perf/effective_tokens_per_gpu_per_sec': 1230367.9509816084, 'perf/longest_effective_sample_tokens_per_sec': 20744.296424423028, 'passrate/pass@1': np.float64(0.5307765151515151), 'passrate/pass@2': np.float64(0.6438446969696969), 'passrate/pass@4': np.float64(0.7160353535353536), 'passrate/pass@8': np.float64(0.7596590909090909)}"
+      },
+      "selected_at": "2026-12-07 12:16:55.533",
+      "prompt": "The file `/app/sudoku.png` contains an image of a Sudoku puzzle. Extract the puzzle grid from the image, solve it, and write the completed 9\u00d79 grid to `/app/solution.txt`. Each row should be written on its own line, with digits 1-9 and no separators (e.g. `534678912`).\n",
+      "task_path": "agentpick-802/tasks/games_20260601_053159_001",
+      "task_name": "games_20260601_053159_001"
+    },
+    {
+      "step": 60,
+      "preview": "You are an edge computing engineer deploying simulated IoT nodes for a smart factory. Your edge nodes are isolated in lightweight VMs and have a network misconfiguration preventing them from natively routing traffic back to the host machine where the provisioning API lives.\\n\\nTo bridge this gap, you need to configure the VM's network using QEMU port forwarding and establish an SSH reverse tunnel so the edge application can reach the host API.\\n\\nWrite the following scripts in `/home/user` to accomplish thi...<truncated chars=16009>",
+      "prefix": "You are an edge computing engineer deploying simulated IoT nodes for a smart factory. Your edge nodes are isolated in lightweight VMs and have a network misconfiguration preventing them from natively routing traffic back to the host machine where the provisioning API lives.\\n\\nTo bridge this gap, you need to configure the VM's network using QEMU port forwarding and establish an SSH reverse tunnel so the edge application can reach the host API.\\n\\nWrite the following scripts in `/home/user` to accomplish thi",
+      "characters": 16521,
+      "reward": 0.0,
+      "selected_log": {
+        "file": "/mnt/easyppo/outputs/tb21-9b-full-detach-019/wandb/wandb/run-20261206_225533-tb21-9b-full-detach-019/files/output_modal-bywnqqbm.log",
+        "line": 2507671,
+        "text": "(RolloutExecutor pid=7543) [2026-12-07 19:39:45.167 rollout_executor] fully_async_rollout.py:255 - First rollout sample: text_preview=You are an edge computing engineer deploying simulated IoT nodes for a smart factory. Your edge nodes are isolated in lightweight VMs and have a network misconfiguration preventing them from natively routing traffic back to the host machine where the provisioning API lives.\\n\\nTo bridge this gap, you need to configure the VM's network using QEMU port forwarding and establish an SSH reverse tunnel so the edge application can reach the host API.\\n\\nWrite the following scripts in `/home/user` to accomplish thi...<truncated chars=16009>, label=None, reward_summary=0.0"
+      },
+      "rollout_log": {
+        "file": "/mnt/easyppo/outputs/tb21-9b-full-detach-019/wandb/wandb/run-20261206_225533-tb21-9b-full-detach-019/files/output_modal-bywnqqbm.log",
+        "line": 2507715,
+        "text": "(RolloutExecutor pid=7543) [2026-12-07 19:39:48.477 rollout_executor] metrics.py:130 - perf 60: {'critic_overlength/dropped': 7, 'infra/failed_draws': 629, 'infra/by_type/ImageBuildError': 288, 'infra/by_type/RuntimeError': 297, 'infra/by_type/NotFoundError': 6, 'infra/by_type/SandboxLikelyOutOfMemoryError': 26, 'infra/by_type/VerifierTimeoutError': 12, 'rollout/fully_async/critic_overlength_dropped': 0, 'rollout/fully_async/terminal_infra_failures': 6, 'rollout/fully_async/terminal_infra_failures/RuntimeError': 6, 'rollout/fully_async/queue_size': 135, 'rollout/fully_async/aborted_groups_filtered': 0, 'rollout/fully_async/stale_groups_filtered': 25, 'rollout/raw_reward_unfiltered': 0.1819949986107252, 'rollout/fully_async/queue_reward_sum_at_get': 744.0, 'rollout/fully_async/avg_staleness': 2.875, 'rollout/fully_async/max_staleness': 5, 'rollout/fully_async/avg_post_generation_staleness': 2.59375, 'rollout/fully_async/max_post_generation_staleness': 5, 'rollout/fully_async/avg_generation_version_span': 0.28125, 'rollout/fully_async/max_generation_version_span': 1, 'rollout/fully_async/token_weighted_staleness': 3.1214711699792312, 'rollout/fully_async/weight_version_sample_coverage': 1.0, 'rollout/fully_async/buffer_avg_staleness': 3.037037037037037, 'rollout/fully_async/buffer_max_staleness': 5, 'rollout/num_training_samples': 1283, 'rollout/episode_raw_reward': 0.4151436031331593, 'rollout/episode_response_length/mean': 24535.772845953, 'rollout/episode_response_length/median': 9370.0, 'rollout/episode_response_length/max': 102400, 'rollout/episode_response_length/min': 183, 'rollout/episode_token_limit/count': 10, 'rollout/episode_token_limit/ratio': 0.02610966057441253, 'rollout/turn_limit/count': 73, 'rollout/turn_limit/ratio': 0.1906005221932115, 'rollout/episode_total_response_length/mean': 47215.78067885117, 'rollout/response_len/mean': 7324.3967264224475, 'rollout/response_len/median': 7422.0, 'rollout/response_len/max': 17528, 'rollout/response_len/min': 183, 'rollout/prefix_cache_hit_rate': 0.0, 'rollout/avg_cached_tokens_per_sample': 0.0, 'rollout/repetition_frac': 0.012470771628994544, 'rollout/truncated_ratio': 0.5159781761496492, 'rollout/weight_version/mean': 26.915822291504288, 'rollout/weight_version/median': 27.0, 'rollout/weight_version/max': 29, 'rollout/weight_version/min': 25, 'rollout/weight_version/mixed_version_ratio': 0.028838659392049885, 'perf/rollout_time': 0.9089934825897217, 'perf/tokens_per_gpu_per_sec': 2486767.55476834, 'perf/longest_sample_tokens_per_sec': 26934.18651390982, 'perf/effective_tokens_per_gpu_per_sec': 1292253.627224502, 'perf/longest_effective_sample_tokens_per_sec': 19282.8665284406, 'passrate/pass@1': np.float64(0.4140625), 'passrate/pass@2': np.float64(0.4715909090909091), 'passrate/pass@4': np.float64(0.5242424242424242), 'passrate/pass@8': np.float64(0.5695075757575758)}"
+      },
+      "selected_at": "2026-12-07 19:39:45.167",
+      "prompt": "You are an edge computing engineer deploying simulated IoT nodes for a smart factory. Your edge nodes are isolated in lightweight VMs and have a network misconfiguration preventing them from natively routing traffic back to the host machine where the provisioning API lives.\n\nTo bridge this gap, you need to configure the VM's network using QEMU port forwarding and establish an SSH reverse tunnel so the edge application can reach the host API.\n\nWrite the following scripts in `/home/user` to accomplish this end-to-end deployment setup. Do not execute the scripts; an automated testing suite will inspect them.\n\n**1. The Host Provisioning API**\nWrite a Python script `/home/user/init_api.py` that:\n- Uses the standard library `http.server` to start an HTTP server on port `8080` bound to `127.0.0.1`.\n- It should serve files from the `/home/user/api_data` directory.\n\n**2. The VM Launch Script**\nWrite a bash script `/home/user/launch_node.sh` that executes the `qemu-system-aarch64` command to boot an IoT image (`/opt/iot_image.img`). Include the following specific QEMU arguments:\n- Machine type: `virt`\n- Memory: `512M`\n- Drive: file=/opt/iot_image.img,format=qcow2\n- Display: VNC on display `:5`\n- Networking: Configure user-mode networking (`-netdev user`) with hostfwd to map the host's port `2222` to the guest's port `22` (SSH). Bind the netdev to a NIC (`-device virtio-net-pci`).\n\n**3. The SSH Tunneling Script**\nWrite a bash script `/home/user/establish_tunnel.sh` that constructs an `ssh` command to create a reverse tunnel.\n- The tunnel must forward traffic from port `9090` on the guest VM to port `8080` on the host (localhost).\n- The SSH connection must target the guest via the forwarded host port `2222` (i.e., connecting to localhost).\n- Use the username `iotuser`.\n- Ensure the tunnel command runs in the background, does not execute a remote command (`-N -f`), and bypasses host key checking (`-o StrictHostKeyChecking=no`).\n\n**4. The Edge Client Payload**\nWrite a Python script `/home/user/edge_client.py` meant to be run inside the guest VM. It should:\n- Use `urllib.request` to perform an HTTP GET request to `http://127.0.0.1:9090/config.json`.\n- Save the downloaded content to `/tmp/local_config.json`.\n\nEnsure all files have executable permissions where appropriate and strictly follow the path names specified.",
+      "task_path": "agentpick-802/tasks/task_002862_e03f4cfc",
+      "task_name": "task_002862_e03f4cfc"
+    },
+    {
+      "step": 80,
+      "preview": "Set up a public Git hosting server on this machine. Repositories should be accessible via two protocols:\\n\\n1. **Smart HTTP** \u2014 through nginx. Clone and fetch must work over HTTP on port 80.\\n2. **Git protocol** \u2014 through git-daemon. Anonymous clone/fetch must work over git:// on port 9418.\\n\\nAll repositories live under `/srv/git`. The server currently has git, nginx, and fcgiwrap installed but nothing is configured yet. You'll need to create at least one repository to prove the setup works.\\n\\nThe service...<truncated chars=51044>",
+      "prefix": "Set up a public Git hosting server on this machine. Repositories should be accessible via two protocols:\\n\\n1. **Smart HTTP** \u2014 through nginx. Clone and fetch must work over HTTP on port 80.\\n2. **Git protocol** \u2014 through git-daemon. Anonymous clone/fetch must work over git:// on port 9418.\\n\\nAll repositories live under `/srv/git`. The server currently has git, nginx, and fcgiwrap installed but nothing is configured yet. You'll need to create at least one repository to prove the setup works.\\n\\nThe service",
+      "characters": 51556,
+      "reward": 0.0,
+      "selected_log": {
+        "file": "/mnt/easyppo/outputs/tb21-9b-full-detach-019/wandb/wandb/run-20261208_035231-tb21-9b-full-detach-019/files/output_modal-qrf4h5di.log",
+        "line": 544317,
+        "text": "(RolloutExecutor pid=7495) [2026-12-08 07:26:46.895 rollout_executor] fully_async_rollout.py:255 - First rollout sample: text_preview=Set up a public Git hosting server on this machine. Repositories should be accessible via two protocols:\\n\\n1. **Smart HTTP** \u2014 through nginx. Clone and fetch must work over HTTP on port 80.\\n2. **Git protocol** \u2014 through git-daemon. Anonymous clone/fetch must work over git:// on port 9418.\\n\\nAll repositories live under `/srv/git`. The server currently has git, nginx, and fcgiwrap installed but nothing is configured yet. You'll need to create at least one repository to prove the setup works.\\n\\nThe service...<truncated chars=51044>, label=None, reward_summary=0.0"
+      },
+      "rollout_log": {
+        "file": "/mnt/easyppo/outputs/tb21-9b-full-detach-019/wandb/wandb/run-20261208_035231-tb21-9b-full-detach-019/files/output_modal-qrf4h5di.log",
+        "line": 544362,
+        "text": "(RolloutExecutor pid=7495) [2026-12-08 07:26:49.537 rollout_executor] metrics.py:130 - perf 80: {'critic_overlength/dropped': 14, 'critic_overlength/tokens': 266993, 'critic_overlength/limit': 256000, 'critic_overlength/sample_index': 46592, 'critic_overlength/source_index': 203, 'infra/failed_draws': 111, 'infra/by_type/RuntimeError': 55, 'infra/by_type/VerifierTimeoutError': 5, 'infra/by_type/ImageBuildError': 48, 'infra/by_type/SandboxLikelyOutOfMemoryError': 2, 'infra/by_type/NotFoundError': 1, 'rollout/fully_async/critic_overlength_dropped': 2, 'rollout/fully_async/terminal_infra_failures': 22, 'rollout/fully_async/terminal_infra_failures/RuntimeError': 10, 'rollout/fully_async/terminal_infra_failures/ImageBuildError': 12, 'rollout/fully_async/queue_size': 136, 'rollout/fully_async/aborted_groups_filtered': 1, 'rollout/fully_async/stale_groups_filtered': 24, 'rollout/raw_reward_unfiltered': 0.1093454407869845, 'rollout/fully_async/queue_reward_sum_at_get': 767.0, 'rollout/fully_async/avg_staleness': 3.4375, 'rollout/fully_async/max_staleness': 5, 'rollout/fully_async/avg_post_generation_staleness': 2.78125, 'rollout/fully_async/max_post_generation_staleness': 5, 'rollout/fully_async/avg_generation_version_span': 0.65625, 'rollout/fully_async/max_generation_version_span': 2, 'rollout/fully_async/token_weighted_staleness': 3.5237566778404283, 'rollout/fully_async/weight_version_sample_coverage': 1.0, 'rollout/fully_async/buffer_avg_staleness': 3.4338235294117645, 'rollout/fully_async/buffer_max_staleness': 5, 'rollout/num_training_samples': 1115, 'rollout/episode_raw_reward': 0.44502617801047123, 'rollout/episode_response_length/mean': 19720.21989528796, 'rollout/episode_response_length/median': 10444.5, 'rollout/episode_response_length/max': 102400, 'rollout/episode_response_length/min': 1773, 'rollout/episode_token_limit/count': 6, 'rollout/episode_token_limit/ratio': 0.015706806282722512, 'rollout/turn_limit/count': 73, 'rollout/turn_limit/ratio': 0.19109947643979058, 'rollout/episode_total_response_length/mean': 39867.92146596859, 'rollout/response_len/mean': 6756.165022421525, 'rollout/response_len/median': 6648.0, 'rollout/response_len/max': 16398, 'rollout/response_len/min': 344, 'rollout/prefix_cache_hit_rate': 0.0, 'rollout/avg_cached_tokens_per_sample': 0.0, 'rollout/repetition_frac': 0.007174887892376682, 'rollout/truncated_ratio': 0.46278026905829595, 'rollout/weight_version/mean': 46.4914798206278, 'rollout/weight_version/median': 46.0, 'rollout/weight_version/max': 49, 'rollout/weight_version/min': 45, 'rollout/weight_version/mixed_version_ratio': 0.12645739910313902, 'perf/rollout_time': 1.0323522090911865, 'perf/tokens_per_gpu_per_sec': 1844034.6552615832, 'perf/longest_sample_tokens_per_sec': 22488.448995946652, 'perf/effective_tokens_per_gpu_per_sec': 912131.0456912345, 'perf/longest_effective_sample_tokens_per_sec': 15884.113828201807, 'passrate/pass@1': np.float64(0.4431818181818182), 'passrate/pass@2': np.float64(0.4923295454545454), 'passrate/pass@4': np.float64(0.5253156565656565), 'passrate/pass@8': np.float64(0.5503787878787878)}"
+      },
+      "selected_at": "2026-12-08 07:26:46.895",
+      "prompt": "Set up a public Git hosting server on this machine. Repositories should be accessible via two protocols:\n\n1. **Smart HTTP** \u2014 through nginx. Clone and fetch must work over HTTP on port 80.\n2. **Git protocol** \u2014 through git-daemon. Anonymous clone/fetch must work over git:// on port 9418.\n\nAll repositories live under `/srv/git`. The server currently has git, nginx, and fcgiwrap installed but nothing is configured yet. You'll need to create at least one repository to prove the setup works.\n\nThe services should keep running in the background once started.",
+      "task_path": "agentpick-802/tasks/system-administration_20260610_112157_004",
+      "task_name": "system-administration_20260610_112157_004"
+    }
+  ],
+  "completed_training_events": [
+    {
+      "timestamp": "2026-12-07T12:29:46.773207Z",
+      "source": {
+        "component": "trainer_controller",
+        "trainer_id": "actor",
+        "model_id": null
+      },
+      "type": "train_group_step_end",
+      "rollout_id": 40,
+      "attempt": 0,
+      "role": "actor",
+      "cell_outcomes": {
+        "0": [
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal"
+        ]
+      },
+      "cell_incarnations": {
+        "trainer-engine-actor-00000": "pseudo-hash-1"
+      }
+    },
+    {
+      "timestamp": "2026-12-07T19:55:29.404786Z",
+      "source": {
+        "component": "trainer_controller",
+        "trainer_id": "actor",
+        "model_id": null
+      },
+      "type": "train_group_step_end",
+      "rollout_id": 60,
+      "attempt": 0,
+      "role": "actor",
+      "cell_outcomes": {
+        "0": [
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal"
+        ]
+      },
+      "cell_incarnations": {
+        "trainer-engine-actor-00000": "pseudo-hash-1"
+      }
+    },
+    {
+      "timestamp": "2026-12-08T07:39:40.892018Z",
+      "source": {
+        "component": "trainer_controller",
+        "trainer_id": "actor",
+        "model_id": null
+      },
+      "type": "train_group_step_end",
+      "rollout_id": 80,
+      "attempt": 0,
+      "role": "actor",
+      "cell_outcomes": {
+        "0": [
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal"
+        ]
+      },
+      "cell_incarnations": {
+        "trainer-engine-actor-00000": "pseudo-hash-1"
+      }
+    },
+    {
+      "timestamp": "2026-12-07T12:26:03.994265Z",
+      "source": {
+        "component": "trainer_controller",
+        "trainer_id": "critic",
+        "model_id": null
+      },
+      "type": "train_group_step_end",
+      "rollout_id": 40,
+      "attempt": 0,
+      "role": "critic",
+      "cell_outcomes": {
+        "0": [
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal"
+        ]
+      },
+      "cell_incarnations": {
+        "trainer-engine-critic-00000": "pseudo-hash-1"
+      }
+    },
+    {
+      "timestamp": "2026-12-07T19:51:14.254361Z",
+      "source": {
+        "component": "trainer_controller",
+        "trainer_id": "critic",
+        "model_id": null
+      },
+      "type": "train_group_step_end",
+      "rollout_id": 60,
+      "attempt": 0,
+      "role": "critic",
+      "cell_outcomes": {
+        "0": [
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal"
+        ]
+      },
+      "cell_incarnations": {
+        "trainer-engine-critic-00000": "pseudo-hash-1"
+      }
+    },
+    {
+      "timestamp": "2026-12-08T07:36:02.304651Z",
+      "source": {
+        "component": "trainer_controller",
+        "trainer_id": "critic",
+        "model_id": null
+      },
+      "type": "train_group_step_end",
+      "rollout_id": 80,
+      "attempt": 0,
+      "role": "critic",
+      "cell_outcomes": {
+        "0": [
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal"
+        ]
+      },
+      "cell_incarnations": {
+        "trainer-engine-critic-00000": "pseudo-hash-1"
+      }
+    }
+  ],
+  "local_evidence_file_hashes": {
+    "rollout_executor.jsonl": "5fa7e3954b80a6bbc540205b46eb10628140358b470610f26acfa744551b3420",
+    "trainer_controller_actor.jsonl": "0030f29af3e9a3b144918daabf297341daf4163d3254836f630495fc753600e6",
+    "trainer_controller_critic.jsonl": "14e47abf5ab24d4950eb31cd54d2448df703a3defa4cd273f58ff89d8091fd92"
+  },
+  "source_references": [
+    "miles/rollout/fully_async_rollout.py:253",
+    "miles/rollout/generate_utils/sample_utils.py:241",
+    "agentic_critic/miles_terminal.py:351",
+    "agentic_critic/terminal_env.py:304"
+  ]
+}

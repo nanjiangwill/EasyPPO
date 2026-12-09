@@ -1,0 +1,7 @@
+Selected strategy: _ModalDirect
+Using vm_runtime: True
+Parser warnings: - Command 1 should end with newline when followed by another command. Otherwise the two commands will be concatenated together on the same line.
+Parser warnings: - Command 1 should end with newline when followed by another command. Otherwise the two commands will be concatenated together on the same line.
+Parser warnings: - Command 1 should end with newline when followed by another command. Otherwise the two commands will be concatenated together on the same line.
+Trajectory dumped to /tmp/easyppo-trial-7u99rhoc/games_20260601_053159_001__65nDdHx/agent/trajectory.json
+Collecting main service artifacts

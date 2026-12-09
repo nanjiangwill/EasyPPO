@@ -1,0 +1,80 @@
+[?2004hroot@modal:/# mkdir -p /home/user/api_data
+[?2004l[?2004hroot@modal:/# cat > /home/user/init_api.py << 'EOF'
+[?2004l[?2004h> #!/usr/bin/env python3
+[?2004l[?2004h> import http.server
+[?2004l[?2004h> import os
+[?2004l[?2004h> 
+[?2004l[?2004h> class APIHandler(http.server.SimpleHTTPRequestHandler):
+[?2004l[?2004h>     def __init__(self, *args, **kwargs):
+[?2004l[?2004h>         super().__init__(*args, directory='/home/user/api_data', **kwargs)
+[?2004l[?2004h> 
+[?2004l[?2004h> if __name__ == '__main__':
+[?2004l[?2004h>     server = http.server.HTTPServer(('127.0.0.1', 8080), APIHandler)
+[?2004l[?2004h>     print("API server running on http://127.0.0.1:8080")
+[?2004l[?2004h>     server.serve_forever()
+[?2004l[?2004h> EOF
+[?2004l[?2004hroot@modal:/# cat > /home/user/launch_node.sh << 'EOF'
+[?2004l[?2004h> #!/bin/bash
+[?2004l[?2004h> qemu-system-aarch64 \
+[?2004l[?2004h>     -m 512M \
+[?2004l[?2004h>     -machine virt \
+[?2004l[?2004h>     -drive file=/opt/iot_image.img,format=qcow2 \
+[?2004l[?2004h>     -display :5 \
+[?2004l[?2004h>     -netdev user,id=n0,hostfwd=:2222:22 \
+[?2004l[?2004h>     -device virtio-net-pci,netdev=n0
+[?2004l[?2004h> EOF
+[?2004l[?2004hroot@modal:/# cat > /home/user/establish_tunnel.sh << 'EOF'
+[?2004l[?2004h> #!/bin/bash
+[?2004l[?2004h> ssh -N -f -o StrictHostKeyChecking=no iotuser@localhost -p 2222 -L 9090:127.0.0.1:8080
+[?2004l[?2004h> EOF
+[?2004l[?2004hroot@modal:/# cat > /home/user/edge_client.py << 'EOF'
+[?2004l[?2004h> #!/usr/bin/env python3
+[?2004l[?2004h> import urllib.request
+[?2004l[?2004h> 
+[?2004l[?2004h> url = 'http://127.0.0.1:9090/config.json'
+[?2004l[?2004h> with urllib.request.urlopen(url) as response:
+[?2004l[?2004h>     content = response.read()
+[?2004l[?2004h>     with open('/tmp/local_config.json', 'wb') as f:
+[?2004l[?2004h>         f.write(content)
+[?2004l[?2004h> EOF
+[?2004l[?2004hroot@modal:/# chmod +x /home/user/init_api.py /home/user/launch_node.sh /home/user/establish_tunnel.sh /home/user/edge_client.py
+[?2004l[?2004hroot@modal:/# ls -la /home/user/*.py /home/user/*.sh
+[?2004l-rwxr-xr-x 1 root root 241 Dec  7 17:44 [0m[01;32m/home/user/edge_client.py[0m
+-rwxr-xr-x 1 root root  99 Dec  7 17:44 [01;32m/home/user/establish_tunnel.sh[0m
+-rwxr-xr-x 1 root root 406 Dec  7 17:44 [01;32m/home/user/init_api.py[0m
+-rwxr-xr-x 1 root root 215 Dec  7 17:44 [01;32m/home/user/launch_node.sh[0m
+[?2004hroot@modal:/# cat /home/user/init_api.py
+[?2004l#!/usr/bin/env python3
+import http.server
+import os
+
+class APIHandler(http.server.SimpleHTTPRequestHandler):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, directory='/home/user/api_data', **kwargs)
+
+if __name__ == '__main__':
+    server = http.server.HTTPServer(('127.0.0.1', 8080), APIHandler)
+    print("API server running on http://127.0.0.1:8080")
+    server.serve_forever()
+[?2004hroot@modal:/# cat /home/user/launch_node.sh
+[?2004l#!/bin/bash
+qemu-system-aarch64 \
+    -m 512M \
+    -machine virt \
+    -drive file=/opt/iot_image.img,format=qcow2 \
+    -display :5 \
+    -netdev user,id=n0,hostfwd=:2222:22 \
+    -device virtio-net-pci,netdev=n0
+[?2004hroot@modal:/# cat /home/user/establish_tunnel.sh
+[?2004l#!/bin/bash
+ssh -N -f -o StrictHostKeyChecking=no iotuser@localhost -p 2222 -L 9090:127.0.0.1:8080
+[?2004hroot@modal:/# cat /home/user/edge_client.py
+[?2004l#!/usr/bin/env python3
+import urllib.request
+
+url = 'http://127.0.0.1:9090/config.json'
+with urllib.request.urlopen(url) as response:
+    content = response.read()
+    with open('/tmp/local_config.json', 'wb') as f:
+        f.write(content)
+[?2004hroot@modal:/# 

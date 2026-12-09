@@ -1,0 +1,184 @@
+[
+  {
+    "path": "step-40/trial/agent/easyppo-trajectory.json",
+    "bytes": 3791712,
+    "sha256": "d94078474572a7df463e177d562a24043e03fd11f096304da6fdf05d8aa42786",
+    "archive": "/mnt/easyppo/outputs/tb21-9b-full-detach-019/archives/train/shard_a9f11164e49b4f0bb6efa19685297e95.tar.zst",
+    "member": "easyppo-trial-7u99rhoc/games_20260601_053159_001__65nDdHx/agent/easyppo-trajectory.json"
+  },
+  {
+    "path": "step-40/trial/agent/terminus_2.pane",
+    "bytes": 253889,
+    "sha256": "483f0d90c81ab047aeb7c9aedef9429e6dd40c6c4d0ed090648e41ecdd2d5ca8",
+    "archive": "/mnt/easyppo/outputs/tb21-9b-full-detach-019/archives/train/shard_a9f11164e49b4f0bb6efa19685297e95.tar.zst",
+    "member": "easyppo-trial-7u99rhoc/games_20260601_053159_001__65nDdHx/agent/terminus_2.pane"
+  },
+  {
+    "path": "step-40/trial/agent/trajectory.json",
+    "bytes": 433561,
+    "sha256": "8635295b959177840e465c816601c0c44cbc9724c369d811e76033dd8c568775",
+    "archive": "/mnt/easyppo/outputs/tb21-9b-full-detach-019/archives/train/shard_a9f11164e49b4f0bb6efa19685297e95.tar.zst",
+    "member": "easyppo-trial-7u99rhoc/games_20260601_053159_001__65nDdHx/agent/trajectory.json"
+  },
+  {
+    "path": "step-40/trial/artifacts/manifest.json",
+    "bytes": 175,
+    "sha256": "a2d6f66d545a09b9110b4ed84222030b77da51bde34a61ce9b0ca18e4d51586f",
+    "archive": "/mnt/easyppo/outputs/tb21-9b-full-detach-019/archives/train/shard_a9f11164e49b4f0bb6efa19685297e95.tar.zst",
+    "member": "easyppo-trial-7u99rhoc/games_20260601_053159_001__65nDdHx/artifacts/manifest.json"
+  },
+  {
+    "path": "step-40/trial/config.json",
+    "bytes": 1177,
+    "sha256": "f3de6dee5c91f5b181f751cbece969e2261bf4ceef1be2111d9e78f3ddf67dd1",
+    "archive": "/mnt/easyppo/outputs/tb21-9b-full-detach-019/archives/train/shard_a9f11164e49b4f0bb6efa19685297e95.tar.zst",
+    "member": "easyppo-trial-7u99rhoc/games_20260601_053159_001__65nDdHx/config.json"
+  },
+  {
+    "path": "step-40/trial/lock.json",
+    "bytes": 1782,
+    "sha256": "0b29efd3db054d1c1c3dded8ebe187a2b9fb138251369d9777966e0dbe136c8b",
+    "archive": "/mnt/easyppo/outputs/tb21-9b-full-detach-019/archives/train/shard_a9f11164e49b4f0bb6efa19685297e95.tar.zst",
+    "member": "easyppo-trial-7u99rhoc/games_20260601_053159_001__65nDdHx/lock.json"
+  },
+  {
+    "path": "step-40/trial/result.json",
+    "bytes": 9067,
+    "sha256": "275205002d9c6c6c9c7e3f1f06adaa5bd912657bfbd3dddf65ccdde5a59c2a92",
+    "archive": "/mnt/easyppo/outputs/tb21-9b-full-detach-019/archives/train/shard_a9f11164e49b4f0bb6efa19685297e95.tar.zst",
+    "member": "easyppo-trial-7u99rhoc/games_20260601_053159_001__65nDdHx/result.json"
+  },
+  {
+    "path": "step-40/trial/trial.log",
+    "bytes": 681,
+    "sha256": "43edddf9ebfc8f81b3b4421380e457c837b4515f1c97aedfbca7b09984fbd071",
+    "archive": "/mnt/easyppo/outputs/tb21-9b-full-detach-019/archives/train/shard_a9f11164e49b4f0bb6efa19685297e95.tar.zst",
+    "member": "easyppo-trial-7u99rhoc/games_20260601_053159_001__65nDdHx/trial.log"
+  },
+  {
+    "path": "step-60/trial/agent/easyppo-trajectory.json",
+    "bytes": 194610,
+    "sha256": "b9cd2734539cbbc7a88512460a36d5ca88c2db68ec5a14511e4f21a3302d6db3",
+    "archive": "/mnt/easyppo/outputs/tb21-9b-full-detach-019/archives/train/shard_4b161df56d314219846bba605051daf0.tar.zst",
+    "member": "easyppo-trial-6z1ianvo/task_002862_e03f4cfc__coGEwsJ/agent/easyppo-trajectory.json"
+  },
+  {
+    "path": "step-60/trial/agent/terminus_2.pane",
+    "bytes": 3815,
+    "sha256": "0a0332d73fbe93a99a1a2e81cff04ceb5aae3955393e8e1080cf7877d593c79e",
+    "archive": "/mnt/easyppo/outputs/tb21-9b-full-detach-019/archives/train/shard_4b161df56d314219846bba605051daf0.tar.zst",
+    "member": "easyppo-trial-6z1ianvo/task_002862_e03f4cfc__coGEwsJ/agent/terminus_2.pane"
+  },
+  {
+    "path": "step-60/trial/agent/trajectory.json",
+    "bytes": 23753,
+    "sha256": "bda50d28c392f55026d7ff018c81dfc68f9cf6dfdbf13d24da1be12d6d3690bd",
+    "archive": "/mnt/easyppo/outputs/tb21-9b-full-detach-019/archives/train/shard_4b161df56d314219846bba605051daf0.tar.zst",
+    "member": "easyppo-trial-6z1ianvo/task_002862_e03f4cfc__coGEwsJ/agent/trajectory.json"
+  },
+  {
+    "path": "step-60/trial/artifacts/manifest.json",
+    "bytes": 175,
+    "sha256": "a2d6f66d545a09b9110b4ed84222030b77da51bde34a61ce9b0ca18e4d51586f",
+    "archive": "/mnt/easyppo/outputs/tb21-9b-full-detach-019/archives/train/shard_4b161df56d314219846bba605051daf0.tar.zst",
+    "member": "easyppo-trial-6z1ianvo/task_002862_e03f4cfc__coGEwsJ/artifacts/manifest.json"
+  },
+  {
+    "path": "step-60/trial/config.json",
+    "bytes": 1167,
+    "sha256": "5bfde7160c53304641cc743722fe4a9cddffa26bf8939b1d269f7e7a420b1965",
+    "archive": "/mnt/easyppo/outputs/tb21-9b-full-detach-019/archives/train/shard_4b161df56d314219846bba605051daf0.tar.zst",
+    "member": "easyppo-trial-6z1ianvo/task_002862_e03f4cfc__coGEwsJ/config.json"
+  },
+  {
+    "path": "step-60/trial/lock.json",
+    "bytes": 1772,
+    "sha256": "f795770b757f05ed8c1512f049fc665b0c48fc755fb8c0cc4bff8f887ca271c2",
+    "archive": "/mnt/easyppo/outputs/tb21-9b-full-detach-019/archives/train/shard_4b161df56d314219846bba605051daf0.tar.zst",
+    "member": "easyppo-trial-6z1ianvo/task_002862_e03f4cfc__coGEwsJ/lock.json"
+  },
+  {
+    "path": "step-60/trial/result.json",
+    "bytes": 5074,
+    "sha256": "1574fb7663479ec48e0ba0889c26b33543416273d615a6aa81772ab4622ebfd5",
+    "archive": "/mnt/easyppo/outputs/tb21-9b-full-detach-019/archives/train/shard_4b161df56d314219846bba605051daf0.tar.zst",
+    "member": "easyppo-trial-6z1ianvo/task_002862_e03f4cfc__coGEwsJ/result.json"
+  },
+  {
+    "path": "step-60/trial/trial.log",
+    "bytes": 190,
+    "sha256": "75c8ef6a5c47050314f3a67e4334f9bce07936fd8e7054c3cf85feab61eac5cd",
+    "archive": "/mnt/easyppo/outputs/tb21-9b-full-detach-019/archives/train/shard_4b161df56d314219846bba605051daf0.tar.zst",
+    "member": "easyppo-trial-6z1ianvo/task_002862_e03f4cfc__coGEwsJ/trial.log"
+  },
+  {
+    "path": "step-60/trial/verifier/reward.txt",
+    "bytes": 2,
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "archive": "/mnt/easyppo/outputs/tb21-9b-full-detach-019/archives/train/shard_4b161df56d314219846bba605051daf0.tar.zst",
+    "member": "easyppo-trial-6z1ianvo/task_002862_e03f4cfc__coGEwsJ/verifier/reward.txt"
+  },
+  {
+    "path": "step-60/trial/verifier/test-stdout.txt",
+    "bytes": 1427,
+    "sha256": "635ea2e0cf2d3815c7498d7be68b8f81eb054dfb1f78140fb5ef582f48dac2c1",
+    "archive": "/mnt/easyppo/outputs/tb21-9b-full-detach-019/archives/train/shard_4b161df56d314219846bba605051daf0.tar.zst",
+    "member": "easyppo-trial-6z1ianvo/task_002862_e03f4cfc__coGEwsJ/verifier/test-stdout.txt"
+  },
+  {
+    "path": "step-80/trial/agent/easyppo-trajectory.json",
+    "bytes": 1667376,
+    "sha256": "81663ae606e01b49debd74557df5ade6fcfe84e3f9bee949aa7585a4c032b866",
+    "archive": "/mnt/easyppo/outputs/tb21-9b-full-detach-019/archives/train/shard_ddc01134c53e436b836870a95935bd36.tar.zst",
+    "member": "easyppo-trial-wgo2tp8g/system-administration_20260610_1__EfHkGGL/agent/easyppo-trajectory.json"
+  },
+  {
+    "path": "step-80/trial/agent/terminus_2.pane",
+    "bytes": 153170,
+    "sha256": "bcd01c7ad24183626b1d353f4c0a892850121ce3c0fdc820cde408327d7e00f5",
+    "archive": "/mnt/easyppo/outputs/tb21-9b-full-detach-019/archives/train/shard_ddc01134c53e436b836870a95935bd36.tar.zst",
+    "member": "easyppo-trial-wgo2tp8g/system-administration_20260610_1__EfHkGGL/agent/terminus_2.pane"
+  },
+  {
+    "path": "step-80/trial/agent/trajectory.json",
+    "bytes": 244195,
+    "sha256": "f0e061dcde904ab0316405aae912298ba3ef6c09e4f2bbfef0b5f7191eed4938",
+    "archive": "/mnt/easyppo/outputs/tb21-9b-full-detach-019/archives/train/shard_ddc01134c53e436b836870a95935bd36.tar.zst",
+    "member": "easyppo-trial-wgo2tp8g/system-administration_20260610_1__EfHkGGL/agent/trajectory.json"
+  },
+  {
+    "path": "step-80/trial/artifacts/manifest.json",
+    "bytes": 175,
+    "sha256": "a2d6f66d545a09b9110b4ed84222030b77da51bde34a61ce9b0ca18e4d51586f",
+    "archive": "/mnt/easyppo/outputs/tb21-9b-full-detach-019/archives/train/shard_ddc01134c53e436b836870a95935bd36.tar.zst",
+    "member": "easyppo-trial-wgo2tp8g/system-administration_20260610_1__EfHkGGL/artifacts/manifest.json"
+  },
+  {
+    "path": "step-80/trial/config.json",
+    "bytes": 1200,
+    "sha256": "a53893afb6b4cfe16f27bc63a7629d2586b6b533fea33fabb488f00f2973d1fa",
+    "archive": "/mnt/easyppo/outputs/tb21-9b-full-detach-019/archives/train/shard_ddc01134c53e436b836870a95935bd36.tar.zst",
+    "member": "easyppo-trial-wgo2tp8g/system-administration_20260610_1__EfHkGGL/config.json"
+  },
+  {
+    "path": "step-80/trial/lock.json",
+    "bytes": 1814,
+    "sha256": "599ff1ce4176b97a1621d513c8f66001bd72170916c36a796257167de0d0bbce",
+    "archive": "/mnt/easyppo/outputs/tb21-9b-full-detach-019/archives/train/shard_ddc01134c53e436b836870a95935bd36.tar.zst",
+    "member": "easyppo-trial-wgo2tp8g/system-administration_20260610_1__EfHkGGL/lock.json"
+  },
+  {
+    "path": "step-80/trial/result.json",
+    "bytes": 9174,
+    "sha256": "6501804967868b4bb47c2bdb4155468077ad9a07161ede9a726c492229df044a",
+    "archive": "/mnt/easyppo/outputs/tb21-9b-full-detach-019/archives/train/shard_ddc01134c53e436b836870a95935bd36.tar.zst",
+    "member": "easyppo-trial-wgo2tp8g/system-administration_20260610_1__EfHkGGL/result.json"
+  },
+  {
+    "path": "step-80/trial/trial.log",
+    "bytes": 865,
+    "sha256": "7e3e52bc18b7f287e8474cb3a0e7a9b518a86071e2ac003c5e4e39373d598cd8",
+    "archive": "/mnt/easyppo/outputs/tb21-9b-full-detach-019/archives/train/shard_ddc01134c53e436b836870a95935bd36.tar.zst",
+    "member": "easyppo-trial-wgo2tp8g/system-administration_20260610_1__EfHkGGL/trial.log"
+  }
+]

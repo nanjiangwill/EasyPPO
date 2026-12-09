@@ -1,0 +1,83 @@
+[
+  {
+    "step": 40,
+    "archive": "/mnt/easyppo/outputs/tb21-9b-full-detach-019/archives/train/shard_a9f11164e49b4f0bb6efa19685297e95.tar.zst",
+    "member": "easyppo-trial-7u99rhoc/games_20260601_053159_001__65nDdHx/agent/easyppo-trajectory.json",
+    "trial": "easyppo-trial-7u99rhoc/games_20260601_053159_001__65nDdHx",
+    "sha256": "d94078474572a7df463e177d562a24043e03fd11f096304da6fdf05d8aa42786",
+    "bytes": 3791712,
+    "trace_counts": {
+      "n_commands": 131,
+      "generated_tokens": 57341,
+      "n_compactions": 7,
+      "exit_status": "TurnLimit",
+      "truncated": true
+    },
+    "segment_count": 8,
+    "task_name": "games_20260601_053159_001",
+    "reward": 0.0,
+    "verifier_reward": null,
+    "exception_info": null,
+    "started_at": "2026-12-07T10:23:40.656595Z",
+    "finished_at": "2026-12-07T10:43:45.900259Z",
+    "selected_at": "2026-12-07 12:16:55.533",
+    "calls": 127,
+    "weight_versions": [
+      "5"
+    ]
+  },
+  {
+    "step": 60,
+    "archive": "/mnt/easyppo/outputs/tb21-9b-full-detach-019/archives/train/shard_4b161df56d314219846bba605051daf0.tar.zst",
+    "member": "easyppo-trial-6z1ianvo/task_002862_e03f4cfc__coGEwsJ/agent/easyppo-trajectory.json",
+    "trial": "easyppo-trial-6z1ianvo/task_002862_e03f4cfc__coGEwsJ",
+    "sha256": "b9cd2734539cbbc7a88512460a36d5ca88c2db68ec5a14511e4f21a3302d6db3",
+    "bytes": 194610,
+    "trace_counts": {
+      "n_commands": 11,
+      "generated_tokens": 3390,
+      "n_compactions": 0,
+      "exit_status": "Submitted",
+      "truncated": false
+    },
+    "segment_count": 1,
+    "task_name": "task_002862_e03f4cfc",
+    "reward": 0.0,
+    "verifier_reward": 0.0,
+    "exception_info": null,
+    "started_at": "2026-12-07T17:44:01.271117Z",
+    "finished_at": "2026-12-07T17:45:55.280229Z",
+    "selected_at": "2026-12-07 19:39:45.167",
+    "calls": 3,
+    "weight_versions": [
+      "25"
+    ]
+  },
+  {
+    "step": 80,
+    "archive": "/mnt/easyppo/outputs/tb21-9b-full-detach-019/archives/train/shard_ddc01134c53e436b836870a95935bd36.tar.zst",
+    "member": "easyppo-trial-wgo2tp8g/system-administration_20260610_1__EfHkGGL/agent/easyppo-trajectory.json",
+    "trial": "easyppo-trial-wgo2tp8g/system-administration_20260610_1__EfHkGGL",
+    "sha256": "81663ae606e01b49debd74557df5ade6fcfe84e3f9bee949aa7585a4c032b866",
+    "bytes": 1667376,
+    "trace_counts": {
+      "n_commands": 179,
+      "generated_tokens": 24851,
+      "n_compactions": 3,
+      "exit_status": "TurnLimit",
+      "truncated": true
+    },
+    "segment_count": 4,
+    "task_name": "system-administration_20260610_112157_004",
+    "reward": 0.0,
+    "verifier_reward": null,
+    "exception_info": null,
+    "started_at": "2026-12-08T05:57:03.867446Z",
+    "finished_at": "2026-12-08T06:08:41.912556Z",
+    "selected_at": "2026-12-08 07:26:46.895",
+    "calls": 123,
+    "weight_versions": [
+      "45"
+    ]
+  }
+]

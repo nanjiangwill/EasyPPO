@@ -1,0 +1,150 @@
+{
+    "id": "ce4c71e6-505f-45b8-b514-f0bc97adc3ae",
+    "task_name": "task_002862_e03f4cfc",
+    "trial_name": "task_002862_e03f4cfc__coGEwsJ",
+    "trial_uri": "file:///tmp/easyppo-trial-6z1ianvo/task_002862_e03f4cfc__coGEwsJ",
+    "task_id": {
+        "path": "/mnt/easyppo/data/terminal-agentpick-44c0a8028/harbor/agentpick-802/tasks/task_002862_e03f4cfc"
+    },
+    "source": null,
+    "task_checksum": "9167942f9361a624212c406b299dd27bde2f1859f182e03402870e52af6db285",
+    "config": {
+        "task": {
+            "path": "/mnt/easyppo/data/terminal-agentpick-44c0a8028/harbor/agentpick-802/tasks/task_002862_e03f4cfc",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "task_002862_e03f4cfc__coGEwsJ",
+        "trials_dir": "/tmp/easyppo-trial-6z1ianvo",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": 6.0,
+        "agent": {
+            "name": null,
+            "import_path": "agentic_critic.harbor_terminus:MilesTerminus2",
+            "model_name": "/mnt/easyppo/models/Qwen3.5-9B",
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": 2000.0,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "parser_name": "xml",
+                "max_turns": 120,
+                "suppress_max_turns_warning": true,
+                "record_terminal_session": false,
+                "enable_summarize": false
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": null,
+            "import_path": "agentic_critic.harbor_modal:TerminalModalEnvironment",
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "env": {
+                "COMPOSE_BAKE": "false"
+            },
+            "kwargs": {
+                "modal_vm_runtime": true,
+                "app_name": "easyppo-tasks-tb21-9b-full-detach-019"
+            },
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "import_path": "agentic_critic.agentpick_verifier:AgentPickVerifier",
+            "kwargs": {
+                "workdir": "/app"
+            },
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": null,
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "terminus-2",
+        "version": "2.0.0",
+        "model_info": {
+            "name": "mnt/easyppo/models/Qwen3.5-9B",
+            "provider": ""
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 10416,
+        "n_cache_tokens": 0,
+        "n_output_tokens": 3390,
+        "cost_usd": null,
+        "model_usage": {
+            "/mnt/easyppo/models/Qwen3.5-9B": {
+                "n_input_tokens": 10416,
+                "n_cache_tokens": 0,
+                "n_output_tokens": 3390,
+                "cost_usd": null
+            }
+        },
+        "rollout_details": [],
+        "metadata": {
+            "n_episodes": 3,
+            "api_request_times_msec": [
+                18309.946060180664,
+                12410.71105003357,
+                9882.930517196655
+            ],
+            "summarization_count": 0
+        }
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-12-07T17:44:01.271117Z",
+    "finished_at": "2026-12-07T17:45:55.280229Z",
+    "environment_setup": {
+        "started_at": "2026-12-07T17:44:01.272761Z",
+        "finished_at": "2026-12-07T17:44:04.427237Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-07T17:44:04.427257Z",
+        "finished_at": "2026-12-07T17:44:10.317968Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-07T17:44:10.318018Z",
+        "finished_at": "2026-12-07T17:45:08.742037Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-07T17:45:16.996720Z",
+        "finished_at": "2026-12-07T17:45:24.918802Z"
+    },
+    "step_results": null
+}

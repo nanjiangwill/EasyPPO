@@ -1,0 +1,55 @@
+{
+    "schema_version": 2,
+    "task": {
+        "name": "system-administration_20260610_112157_004",
+        "type": "local",
+        "digest": "sha256:a334bc3552478508c1e2b908ea20bdb59b8bda6d90a32a0b80da4713aac55bbc",
+        "path": "/mnt/easyppo/data/terminal-agentpick-44c0a8028/harbor/agentpick-802/tasks/system-administration_20260610_112157_004"
+    },
+    "install_only": false,
+    "timeout_multiplier": 1.0,
+    "environment_build_timeout_multiplier": 6.0,
+    "agent": {
+        "import_path": "agentic_critic.harbor_terminus:MilesTerminus2",
+        "model_name": "/mnt/easyppo/models/Qwen3.5-9B",
+        "skills": [],
+        "override_timeout_sec": 2000.0,
+        "resume_trajectory": false,
+        "extra_allowed_hosts": [],
+        "kwargs": {
+            "parser_name": "xml",
+            "max_turns": 120,
+            "suppress_max_turns_warning": true,
+            "record_terminal_session": false,
+            "enable_summarize": false
+        },
+        "mcp_servers": []
+    },
+    "bridge_inputs": {},
+    "skills": [],
+    "environment": {
+        "import_path": "agentic_critic.harbor_modal:TerminalModalEnvironment",
+        "force_build": false,
+        "delete": true,
+        "stream": false,
+        "cpu_enforcement_policy": "auto",
+        "memory_enforcement_policy": "auto",
+        "extra_docker_compose": [],
+        "env": {
+            "COMPOSE_BAKE": "false"
+        },
+        "kwargs": {
+            "modal_vm_runtime": true,
+            "app_name": "easyppo-tasks-tb21-9b-full-detach-019"
+        },
+        "extra_allowed_hosts": []
+    },
+    "verifier": {
+        "import_path": "agentic_critic.agentpick_verifier:AgentPickVerifier",
+        "kwargs": {
+            "workdir": "/app"
+        },
+        "disable": false,
+        "environment_mode": "shared"
+    }
+}

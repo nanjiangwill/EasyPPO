@@ -1,0 +1,36 @@
+{
+    "task": {
+        "path": "/mnt/easyppo/data/terminal-agentpick-44c0a8028/harbor/agentpick-802/tasks/system-administration_20260610_112157_004"
+    },
+    "trial_name": "system-administration_20260610_1__EfHkGGL",
+    "trials_dir": "/tmp/easyppo-trial-wgo2tp8g",
+    "environment_build_timeout_multiplier": 6.0,
+    "agent": {
+        "import_path": "agentic_critic.harbor_terminus:MilesTerminus2",
+        "model_name": "/mnt/easyppo/models/Qwen3.5-9B",
+        "override_timeout_sec": 2000.0,
+        "kwargs": {
+            "parser_name": "xml",
+            "max_turns": 120,
+            "suppress_max_turns_warning": true,
+            "record_terminal_session": false,
+            "enable_summarize": false
+        }
+    },
+    "environment": {
+        "import_path": "agentic_critic.harbor_modal:TerminalModalEnvironment",
+        "env": {
+            "COMPOSE_BAKE": "false"
+        },
+        "kwargs": {
+            "modal_vm_runtime": true,
+            "app_name": "easyppo-tasks-tb21-9b-full-detach-019"
+        }
+    },
+    "verifier": {
+        "import_path": "agentic_critic.agentpick_verifier:AgentPickVerifier",
+        "kwargs": {
+            "workdir": "/app"
+        }
+    }
+}

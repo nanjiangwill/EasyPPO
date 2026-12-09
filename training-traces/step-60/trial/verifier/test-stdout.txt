@@ -1,0 +1,17 @@
+============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-9.0.3, pluggy-1.6.0
+rootdir: /tmp
+collected 4 items
+
+tmp/test_final_state.py .F
+
+=================================== FAILURES ===================================
+___________________________ test_launch_node_script ____________________________
+tmp/test_final_state.py:27: in test_launch_node_script
+    assert '-vnc :5' in content or '-display vnc=:5' in content, f"{filepath} missing VNC display 5"
+E   AssertionError: /home/user/launch_node.sh missing VNC display 5
+E   assert ('-vnc :5' in '#!/bin/bash\nqemu-system-aarch64 \\\n    -m 512M \\\n    -machine virt \\\n    -drive file=/opt/iot_image.img,format=qcow2 \\\n    -display :5 \\\n    -netdev user,id=n0,hostfwd=:2222:22 \\\n    -device virtio-net-pci,netdev=n0\n' or '-display vnc=:5' in '#!/bin/bash\nqemu-system-aarch64 \\\n    -m 512M \\\n    -machine virt \\\n    -drive file=/opt/iot_image.img,format=qcow2 \\\n    -display :5 \\\n    -netdev user,id=n0,hostfwd=:2222:22 \\\n    -device virtio-net-pci,netdev=n0\n')
+=========================== short test summary info ============================
+FAILED tmp/test_final_state.py::test_launch_node_script - AssertionError: /ho...
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+========================= 1 failed, 1 passed in 0.02s ==========================

@@ -1,0 +1,78 @@
+{
+  "archive_files_scanned": 9477,
+  "archive_inventory_sha256": "8ea4b015e52178547cb6d5e82357e4a24c132c93070a7d1d0cd873de5a2d7682",
+  "scan_results_sha256": "6f5567f78848697becd8b49d189a9ebdf031ba807f412ad11a8f2b616a3671b9",
+  "matching_task_prefix_candidates": 444,
+  "matching_criteria": "exact 512-character prefix and full escaped prompt-plus-first-segment-response character count",
+  "steps": [
+    {
+      "step": 40,
+      "candidate_traces": 108,
+      "prefix_matching_traces": 1,
+      "matches": [
+        {
+          "step": 40,
+          "archive": "/mnt/easyppo/outputs/tb21-9b-full-detach-019/archives/train/shard_a9f11164e49b4f0bb6efa19685297e95.tar.zst",
+          "member": "easyppo-trial-7u99rhoc/games_20260601_053159_001__65nDdHx/agent/easyppo-trajectory.json",
+          "trial": "easyppo-trial-7u99rhoc/games_20260601_053159_001__65nDdHx",
+          "sha256": "d94078474572a7df463e177d562a24043e03fd11f096304da6fdf05d8aa42786",
+          "bytes": 3791712,
+          "trace_counts": {
+            "n_commands": 131,
+            "generated_tokens": 57341,
+            "n_compactions": 7,
+            "exit_status": "TurnLimit",
+            "truncated": true
+          },
+          "segment_count": 8
+        }
+      ]
+    },
+    {
+      "step": 60,
+      "candidate_traces": 120,
+      "prefix_matching_traces": 120,
+      "matches": [
+        {
+          "step": 60,
+          "archive": "/mnt/easyppo/outputs/tb21-9b-full-detach-019/archives/train/shard_4b161df56d314219846bba605051daf0.tar.zst",
+          "member": "easyppo-trial-6z1ianvo/task_002862_e03f4cfc__coGEwsJ/agent/easyppo-trajectory.json",
+          "trial": "easyppo-trial-6z1ianvo/task_002862_e03f4cfc__coGEwsJ",
+          "sha256": "b9cd2734539cbbc7a88512460a36d5ca88c2db68ec5a14511e4f21a3302d6db3",
+          "bytes": 194610,
+          "trace_counts": {
+            "n_commands": 11,
+            "generated_tokens": 3390,
+            "n_compactions": 0,
+            "exit_status": "Submitted",
+            "truncated": false
+          },
+          "segment_count": 1
+        }
+      ]
+    },
+    {
+      "step": 80,
+      "candidate_traces": 216,
+      "prefix_matching_traces": 216,
+      "matches": [
+        {
+          "step": 80,
+          "archive": "/mnt/easyppo/outputs/tb21-9b-full-detach-019/archives/train/shard_ddc01134c53e436b836870a95935bd36.tar.zst",
+          "member": "easyppo-trial-wgo2tp8g/system-administration_20260610_1__EfHkGGL/agent/easyppo-trajectory.json",
+          "trial": "easyppo-trial-wgo2tp8g/system-administration_20260610_1__EfHkGGL",
+          "sha256": "81663ae606e01b49debd74557df5ade6fcfe84e3f9bee949aa7585a4c032b866",
+          "bytes": 1667376,
+          "trace_counts": {
+            "n_commands": 179,
+            "generated_tokens": 24851,
+            "n_compactions": 3,
+            "exit_status": "TurnLimit",
+            "truncated": true
+          },
+          "segment_count": 4
+        }
+      ]
+    }
+  ]
+}
