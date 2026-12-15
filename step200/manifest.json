@@ -1,0 +1,93 @@
+{
+  "run_id": "tb21-9b-full-detach-021",
+  "requested_step": 200,
+  "evaluation_snapshot": 199,
+  "eval_expected_trials": 445,
+  "eval_tasks": 89,
+  "eval_successes": 112,
+  "eval_infrastructure_failures": 13,
+  "eval_logged_reward": 0.251685393258427,
+  "eval_first_start": "2026-12-15T01:18:40.961705Z",
+  "eval_last_finish": "2026-12-15T02:59:10.389402Z",
+  "train_generation_version_range": [
+    164,
+    171
+  ],
+  "train_versioned_trials": 5356,
+  "train_unversioned_trials": 1,
+  "training_batch_membership": "unknown; per-sample ownership checker and rollout dumps were disabled",
+  "candidate_counts": {
+    "199": 2181,
+    "200": 2407
+  },
+  "trial_counts": {
+    "eval": 445,
+    "train": 5357
+  },
+  "selection_time_upper_bounds": {
+    "199": "2026-12-15T00:28:56.721189Z",
+    "200": "2026-12-15T00:56:30.455413Z"
+  },
+  "training_unversioned_finish_window": [
+    "2026-12-14T23:03:32.740Z",
+    "2026-12-15T01:29:16.471Z"
+  ],
+  "evaluation_assignment": "Temporal assignment between snapshot exports, cross-checked against all task multiplicities, exact score and infrastructure-failure counts. Snapshot ID is not embedded in each original trace.",
+  "source_commit": "8015fc8a05614f378b667acb323d0fe4766cbf6a",
+  "counts": {
+    "records": 5802,
+    "eval": 445,
+    "actor_segments": 21879,
+    "model_calls": 825564,
+    "harbor_steps": 814637,
+    "train": 5357
+  },
+  "credential_like_redactions": {
+    "aws_access_key": 2961,
+    "credential_assignment": 1267,
+    "hf_token": 307,
+    "github_token": 252,
+    "private_key": 190,
+    "api_key_token": 815,
+    "private_key_fragment_or_header": 731
+  },
+  "source_volume": "easyppo-terminal-assets-v2",
+  "frozen_inventory_archives": 19101,
+  "metadata_scanned_archives": 6244,
+  "selected_source_shards": 815,
+  "selected_original_results_and_trace_hashes_verified": true,
+  "all_exported_records_validated_against_index": true,
+  "raw_text_bytes": 3790588489,
+  "compressed_bytes": 253945887,
+  "data_asset": "run021-step200-traces.jsonl.zst",
+  "data_sha256": "79988229e8940a75383a76777ad19224abe14b83bdf5ac3ad6e3f38e587f870a",
+  "compression": "24 concatenated Zstandard level-12 frames; no episode is split across frames",
+  "training_scope": "Every archived episode with recorded generation-version interval intersecting [164,171], plus the single unversioned attempt finishing during that publication window. This is a broad policy-window export, NOT the exact batch consumed at rollout_id 199 or 200.",
+  "omitted": [
+    "dense token IDs",
+    "per-token masks and log probabilities",
+    "critic token buffers",
+    "duplicate terminal pane captures",
+    "binary artifacts and sandbox filesystem",
+    "standalone runtime config files"
+  ],
+  "preserved": [
+    "every actor context and response decoded with the pinned run tokenizer",
+    "complete Harbor conversation including reasoning, commands, observations and compactions",
+    "model-call metadata and policy versions",
+    "recorded final messages",
+    "results, verifier text and trial/exception logs where available",
+    "source-file sizes and SHA-256 hashes"
+  ],
+  "redaction_note": "Recognized credential-like values, including benchmark dummy credentials, truncated PEM fragments and standalone private-key headers, are replaced with explicit markers. No turns or long outputs are otherwise shortened. Original truncation by the rollout is preserved.",
+  "scan_plan": {
+    "train_archive_mtime_cutoff": 1797289352.74,
+    "cutoff_basis": "60 seconds before publication of version164; source shards are immutable and written only after trials finish",
+    "eval_scope": "all frozen evaluation archives",
+    "training_version_range": [
+      164,
+      171
+    ],
+    "paths_count": 6244
+  }
+}
